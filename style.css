@@ -1,0 +1,279 @@
+@font-face {
+  font-family: "Lemon Milk";
+  src: url("fonts/LEMONMILK-Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lemon Milk";
+  src: url("fonts/LEMONMILK-RegularItalic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --bg: #771620;
+  --yellow: #fcd603;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.page {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--bg);
+}
+
+.content {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(54px, 8vh, 92px);
+  padding: clamp(24px, 4vw, 56px);
+  transform: translateY(0px);
+  pointer-events: none;
+}
+
+.copy,
+.socials,
+.social-link {
+  pointer-events: auto;
+}
+
+.logo-wrap {
+  width: min(58vw, 660px);
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.copy {
+  text-align: center;
+  color: var(--white);
+}
+
+.copy h1 {
+  margin: 0;
+  font-family: "Lemon Milk", Arial, sans-serif;
+  font-size: clamp(42px, 6.6vw, 92px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+}
+
+.copy > p:not(.site-closing) {
+  margin: 18px 0 0;
+  font-family: "Lemon Milk", Arial, sans-serif;
+  font-size: clamp(20px, 2.5vw, 38px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.socials {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: clamp(28px, 4vh, 40px);
+  transform: translateY(35px);
+  pointer-events: auto;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.social-link img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  transform: scale(1.1);
+  filter: brightness(1.08);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+.social-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.site-closing {
+  margin: 34px 0 0;
+  font-family: Arial, sans-serif;
+  font-size: 5px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.thread {
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.thread line {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ladybug {
+  position: absolute;
+  z-index: 1000;
+  width: 90px;
+  height: 90px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: 45px 0;
+}
+
+.ladybug:active {
+  cursor: grabbing;
+}
+
+.ladybug > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ladybug line {
+  stroke: #111;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.hint {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(119, 22, 32, 0.72);
+  font: 700 11px/1 Arial, sans-serif;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.hint.is-hidden {
+  opacity: 0;
+}
+
+@media (max-width: 700px) {
+  .page {
+    min-height: 480px;
+  }
+
+  .content {
+    justify-content: center;
+    gap: 54px;
+    padding: 24px;
+    transform: translateY(-12px);
+  }
+
+  .logo-wrap {
+    width: min(88vw, 520px);
+  }
+
+  .copy h1 {
+    font-size: clamp(34px, 11vw, 58px);
+  }
+
+  .copy > p:not(.site-closing) {
+    margin-top: 14px;
+    font-size: clamp(16px, 5.5vw, 26px);
+  }
+
+  .ladybug {
+    width: 76px;
+    height: 76px;
+  }
+
+  .socials {
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+  }
+
+  .social-link img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .social-divider {
+    height: 28px;
+  }
+
+  .site-closing {
+    margin-top: 28px;
+    font-size: 4px;
+    letter-spacing: 0.32em;
+  }
+}
